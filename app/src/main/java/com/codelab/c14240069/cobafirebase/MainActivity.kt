@@ -46,12 +46,30 @@ class MainActivity : AppCompatActivity() {
             intArrayOf(android.R.id.text1, android.R.id.text2)
         )
         binding.lvData.adapter = lvAdapter
+
+        binding.lvData.setOnItemLongClickListener { parent, view, position, id ->
+            val namaProvinsi = dataProvinsi[position]["Pro"]
+            if (namaProvinsi != null) {
+                db.collection("tbProvinsi")
+                    .document(namaProvinsi)
+                    .delete()
+                    .addOnSuccessListener {
+                        Log.d("Firebase", "$namaProvinsi berhasil dihapus")
+                        readData(db)
+                    }
+                    .addOnFailureListener {
+                        Log.d("Firebase", it.message.toString())
+                    }
+            }
+            true
+        }
     }
 
     private fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
         val dataBaru = dtProvinsi(provinsi, ibukota)
         db.collection("tbProvinsi")
-            .add(dataBaru)
+            .document(dataBaru.provinsi)
+            .set(dataBaru)
             .addOnSuccessListener {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
