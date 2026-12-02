@@ -27,6 +27,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        readData(db)
+
         binding.btnSimpan.setOnClickListener {
             tambahData(
                 db,
@@ -50,7 +52,28 @@ class MainActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
+                readData(db)
                 Log.d("Firebase", dataBaru.provinsi + " Berhasil Ditambahkan")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
+    }
+
+    private fun readData(db: FirebaseFirestore) {
+        db.collection("tbProvinsi").get()
+            .addOnSuccessListener {
+                result ->
+                dataProvinsi.clear()
+                for (item in result) {
+                    val itemData = dtProvinsi(
+                        item.data["provinsi"].toString(),
+                        item.data["ibukota"].toString()
+                    )
+                    dataProvinsi.add(itemData)
+                }
+
+                lvAdapter.notifyDataSetChanged()
             }
             .addOnFailureListener {
                 Log.d("Firebase", it.message.toString())
