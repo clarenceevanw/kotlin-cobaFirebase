@@ -9,10 +9,18 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/ivUpload"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_launcher_background" />
+    
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/etProvinsi"
+        android:layout_marginTop="8dp"
         android:hint="Masukkan Nama Provinsi" />
 
     <EditText
