@@ -9,5 +9,30 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/etProvinsi"
+        android:hint="Masukkan Nama Provinsi" />
 
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/etIbukota"
+        android:layout_marginTop="8dp"
+        android:hint="Masukkan Ibukota Provinsi" />
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnSimpan"
+        android:layout_marginTop="8dp"
+        android:text="Simpan Data" />
+
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:id="@+id/lvData"
+        android:layout_marginTop="8dp" />
 </LinearLayout>
